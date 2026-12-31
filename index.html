@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Club House | Private Golf Facility in Celina, Texas</title>
+<meta name="description" content="A members-only indoor golf facility in Celina, Texas. Founding memberships are open to the first 50 members.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#191B19">
+<meta property="og:title" content="The Club House | Private Golf Facility">
+<meta property="og:description" content="Founding memberships are open to the first 50 members.">
+<link rel="icon" href="assets/favicon.png?v=2" type="image/png" sizes="256x256">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="The Club House, back to top"><img src="assets/monogram.svg" alt="" width="54" height="48"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#facility">Facility</a>
+    <a href="#membership">Membership</a>
+    <a href="#faq">FAQ</a>
+    <a href="#location">Location</a>
+  </nav>
+  <a class="btn header-btn" href="#reserve">Reserve</a>
+</header>
+
+<main id="main">
+
+<!-- HERO: set heroVideo and/or heroImage in config.js. -->
+<section class="hero" id="top">
+  <video class="hero-media" id="hero-video" muted loop playsinline aria-hidden="true" tabindex="-1" hidden></video>
+  <div class="hero-copy">
+    <img class="hero-mark" src="assets/monogram.svg" alt="" width="1208" height="1072">
+    <img class="hero-word" src="assets/wordmark.svg" alt="The Club House" width="4400" height="816">
+    <img class="hero-tag" src="assets/tagline.svg" alt="Private Golf Facility" width="4604" height="200">
+    <h1>Fifty founding memberships</h1>
+    <a class="btn btn-main" href="#reserve">Reserve your spot</a>
+  </div>
+  <button class="video-toggle" id="video-toggle" type="button" hidden>Pause video</button>
+  <p class="concept" id="hero-concept" hidden>Conceptual rendering</p>
+</section>
+
+<!-- RENDERS: file paths are under "renders" in config.js. -->
+<section class="facility ribbed" id="facility">
+  <div class="tour">
+    <div class="stage" id="stage">
+      <button type="button" class="shot on" data-render="green" data-alt="indoor green with three flags, a large screen and simulator bays beyond"><span class="slot"></span><span class="name">Putting and chipping green</span></button>
+      <button type="button" class="shot" data-render="simulators" data-alt="three simulator bays with bar seating behind each one"><span class="slot"></span><span class="name">TrackMan simulators</span></button>
+      <button type="button" class="shot" data-render="lounge" data-alt="poker table, leather seating and pool table overlooking the green and simulators"><span class="slot"></span><span class="name">Upstairs private lounge</span></button>
+      <button type="button" class="shot" data-render="entry" data-alt="timber entry wall with the Club House name and a screen showing bay availability"><span class="slot"></span><span class="name">Entry</span></button>
+      <button type="button" class="shot" data-render="logoWall" data-alt="backlit Club House mark on a timber wall beside the stairs"><span class="slot"></span><span class="name">Main floor</span></button>
+      <button type="button" class="shot" data-render="twoLevels" data-alt="upstairs lounge above the main floor, seen from across the building"><span class="slot"></span><span class="name">Lounge and main floor</span></button>
+    </div>
+    <div class="tour-copy">
+      <h2>5,000 square feet of private golf</h2>
+      <ul class="picks" id="picks">
+        <li><button type="button" class="pick" aria-pressed="true">Putting and chipping green</button></li>
+        <li><button type="button" class="pick" aria-pressed="false">TrackMan simulators</button></li>
+        <li><button type="button" class="pick" aria-pressed="false">Upstairs private lounge</button></li>
+        <li><button type="button" class="pick" aria-pressed="false">Entry</button></li>
+        <li><button type="button" class="pick" aria-pressed="false">Main floor</button></li>
+        <li><button type="button" class="pick" aria-pressed="false">Lounge and main floor</button></li>
+      </ul>
+    </div>
+    <p class="tour-note"><i>Conceptual renderings</i><button type="button" id="open-viewer">View full screen</button></p>
+  </div>
+</section>
+
+<dialog class="viewer" id="viewer" aria-label="Facility renderings">
+  <div class="viewer-bar">
+    <p id="viewer-caption" aria-live="polite"></p>
+    <button type="button" id="viewer-close">Close</button>
+  </div>
+  <div class="viewer-track" id="viewer-track" tabindex="-1"></div>
+  <div class="viewer-nav">
+    <button type="button" id="viewer-prev">Previous</button>
+    <span id="viewer-count"></span>
+    <button type="button" id="viewer-next">Next</button>
+  </div>
+</dialog>
+
+<section class="membership" id="membership">
+  <div class="wrap">
+    <div class="membership-head">
+      <h2>Membership</h2>
+      <p><i>Included with every membership</i></p>
+    </div>
+    <div class="scorecard" id="scorecard">
+      <div class="card-strip"><img src="assets/monogram.svg" alt="" width="1208" height="1072"><span>The Club House</span><i>Celina, Texas</i></div>
+      <div class="card-labels" aria-hidden="true"><span>Hole</span><span>Yours to play</span><span>Member</span></div>
+      <ol>
+        <li><span class="hole" aria-hidden="true">1</span><span class="what">TrackMan golf simulators</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M31 5C15 3 4 13 5 26c1 14 14 22 27 20 13-2 21-13 18-26C47 9 35 3 22 7"/><path pathLength="1" d="M16 25l9 10 15-18"/></svg></li>
+        <li><span class="hole" aria-hidden="true">2</span><span class="what">Professional putting and chipping green</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M22 6C10 9 3 20 6 32c4 12 17 17 29 13 12-5 18-17 13-28C43 6 30 2 17 8"/><path pathLength="1" d="M18 28l7 7 13-20"/></svg></li>
+        <li><span class="hole" aria-hidden="true">3</span><span class="what">Upstairs private lounge</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M34 6C20 1 7 9 5 22c-2 14 9 25 23 25 13 0 23-10 22-23C49 12 40 5 27 5"/><path pathLength="1" d="M17 27l8 8 14-19"/></svg></li>
+        <li><span class="hole" aria-hidden="true">4</span><span class="what">Poker table</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M31 5C15 3 4 13 5 26c1 14 14 22 27 20 13-2 21-13 18-26C47 9 35 3 22 7"/><path pathLength="1" d="M16 25l9 10 15-18"/></svg></li>
+        <li><span class="hole" aria-hidden="true">5</span><span class="what">Pool table</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M22 6C10 9 3 20 6 32c4 12 17 17 29 13 12-5 18-17 13-28C43 6 30 2 17 8"/><path pathLength="1" d="M18 28l7 7 13-20"/></svg></li>
+        <li><span class="hole" aria-hidden="true">6</span><span class="what">TVs</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M34 6C20 1 7 9 5 22c-2 14 9 25 23 25 13 0 23-10 22-23C49 12 40 5 27 5"/><path pathLength="1" d="M17 27l8 8 14-19"/></svg></li>
+        <li><span class="hole" aria-hidden="true">7</span><span class="what">Beverage station</span><svg class="mark" viewBox="0 0 55 52" aria-hidden="true"><path pathLength="1" d="M31 5C15 3 4 13 5 26c1 14 14 22 27 20 13-2 21-13 18-26C47 9 35 3 22 7"/><path pathLength="1" d="M16 25l9 10 15-18"/></svg></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="limited ribbed" id="limited">
+  <div class="wrap limited-grid">
+    <div>
+      <h2>Limited to 100 members</h2>
+      <p>We keep the membership small so the facility stays private and time to play stays easy to find.</p>
+      <p class="key"><span class="k-found">50 founding, at a discounted rate</span><span class="k-rest">50 standard</span></p>
+      <p class="plate" id="plate" aria-hidden="true"><b>No. 1</b><i>Founding member</i></p>
+    </div>
+    <div class="marks" id="marks" role="img" aria-label="One hundred club marks, fifty of them in bronze for the founding members"></div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <figure>
+    <img src="assets/logo-wall.webp" alt="Conceptual rendering: the Club House mark, backlit on a timber wall" width="1456" height="819" loading="lazy">
+    <figcaption><i>Conceptual rendering</i></figcaption>
+  </figure>
+  <div class="reserve-copy">
+    <h2>Reserve your spot</h2>
+    <p>Fifty founding memberships, at a discounted rate.</p>
+    <dl id="terms" hidden></dl>
+    <!-- STRIPE: set stripeFoundingLink in config.js -->
+    <a class="btn btn-main" id="checkout" href="#reserve">Become a founding member</a>
+    <p class="status" id="checkout-status" role="status"></p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap split">
+    <div class="faq-side">
+      <h2>FAQ</h2>
+      <figure>
+        <img src="assets/two-levels.webp" alt="Conceptual rendering: the upstairs lounge above the main floor" width="1456" height="819" loading="lazy">
+        <figcaption><i>Conceptual rendering</i></figcaption>
+      </figure>
+    </div>
+    <div>
+      <details>
+        <summary>What does membership cost?</summary>
+        <p data-faq="pricing">Pricing will be announced soon. The first 50 members receive a discounted founding rate, available only until those places are filled.</p>
+      </details>
+      <details>
+        <summary>Who has access to the facility?</summary>
+        <p>Members only. There is no public play, and membership is capped at 100. Hours and entry details will be shared with members before opening.</p>
+      </details>
+      <details>
+        <summary>How do reservations work?</summary>
+        <p>Members will reserve simulator time in advance. Booking instructions will be sent to members before opening.</p>
+      </details>
+      <details>
+        <summary>Can I bring guests?</summary>
+        <p>The guest policy is being finalized and will be shared with members before opening.</p>
+      </details>
+      <details>
+        <summary>When does The Club House open?</summary>
+        <p data-faq="opening">The opening date will be announced once it is finalized.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <iframe class="map" title="Map showing The Club House at 5395 Smiley Rd, Celina, Texas" src="https://maps.google.com/maps?q=5395+Smiley+Rd,+Celina,+TX+75009&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="address-plate">
+    <img src="assets/monogram-carbon.svg" alt="" width="1208" height="1072" loading="lazy">
+    <h2>Celina, Texas</h2>
+    <address>5395 Smiley Rd<br>Celina, TX 75009<br><i>Off Teel Parkway</i></address>
+    <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=5395+Smiley+Rd,+Celina,+TX+75009" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="ribbed">
+  <div class="wrap">
+    <div class="footer-row">
+      <p>5395 Smiley Rd<br>Celina, TX 75009</p>
+      <ul>
+        <li><a href="#facility">Facility</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+      </ul>
+      <p class="fine"><i>Renderings are conceptual and subject to change.</i></p>
+    </div>
+    <img class="footer-word" src="assets/wordmark.svg" alt="The Club House" width="4400" height="816" loading="lazy">
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
